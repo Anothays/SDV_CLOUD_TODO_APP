@@ -1,6 +1,7 @@
 import type { Todo } from './types';
+import { API_BASE_URL } from './env';
 
-const BASE = `${import.meta.env.VITE_API_BASE_URL ?? '/api'}/todos`;
+const BASE = `${API_BASE_URL}/todos`;
 
 export async function fetchTodos(): Promise<Todo[]> {
   const res = await fetch(BASE);
