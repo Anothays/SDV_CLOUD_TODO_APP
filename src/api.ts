@@ -33,3 +33,9 @@ export async function deleteTodo(id: string): Promise<void> {
   const res = await fetch(`${BASE}/${id}`, { method: 'DELETE' });
   if (!res.ok) throw new Error('Impossible de supprimer la tâche');
 }
+
+export async function exportTodos(): Promise<{ url: string }> {
+  const res = await fetch(`${API_BASE_URL}/export`, { method: 'POST' });
+  if (!res.ok) throw new Error('Impossible d\'exporter les tâches');
+  return res.json();
+}

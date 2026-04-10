@@ -149,6 +149,15 @@ input { font: inherit; }
   &:hover { background: var(--accent-hover); }
 }
 
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+
+  &:hover { background: var(--border); }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+}
+
 /* ── Filters ────────────────────────────────────────────────────────────────── */
 .todo-filters {
   display: flex;
@@ -295,7 +304,7 @@ input { font: inherit; }
 .todo-footer {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   padding: 0 4px;
 }
 

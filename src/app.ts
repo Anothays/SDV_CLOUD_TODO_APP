@@ -1,4 +1,4 @@
-import { createTodo, deleteTodo, fetchTodos, toggleTodo } from './api';
+import { createTodo, deleteTodo, exportTodos, fetchTodos, toggleTodo } from './api';
 import type { Filter, Todo } from './types';
 
 interface AppState {
@@ -62,6 +62,7 @@ function render(): void {
       ${state.todos.length > 0 ? renderFooter() : ''}
     </div>
   `;
+
 
   bindEvents();
 }
@@ -137,6 +138,7 @@ function renderFooter(): string {
       <span class="todo-count">
         ${count} tâche${count !== 1 ? 's' : ''} restante${count !== 1 ? 's' : ''}
       </span>
+      <button class="btn btn-secondary" id="export-btn">Exporter JSON</button>
     </footer>
   `;
 }
@@ -174,6 +176,8 @@ function bindEvents(): void {
       if (action === 'delete') handleDelete(id);
     });
   });
+
+  document.getElementById('export-btn')?.addEventListener('click', handleExport);
 }
 
 async function handleAdd(e: Event): Promise<void> {
@@ -215,6 +219,23 @@ async function handleToggle(id: string): Promise<void> {
     if (t) t.completed = prev;
     state.error = 'Erreur lors de la modification de la tâche.';
     render();
+  }
+}
+
+async function handleExport(): Promise<void> {
+  const btn = document.getElementById('export-btn') as HTMLButtonElement;
+  btn.disabled = true;
+  btn.textContent = 'Export en cours…';
+
+  try {
+    const { url } = await exportTodos();
+    window.open(url, '_blank');
+  } catch {
+    state.error = 'Erreur lors de l\'export.';
+    render();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Exporter JSON';
   }
 }
 
